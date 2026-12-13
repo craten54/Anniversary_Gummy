@@ -25,6 +25,40 @@ for(const carousel of document.querySelectorAll("[data-carousel]")){
  track.addEventListener("scroll",updateControls,{passive:true});
  new ResizeObserver(updateControls).observe(track);
  updateControls();
+ if(track.classList.contains("journey-track")){
+  let drag=null;
+  track.addEventListener("pointerdown",event=>{
+   if(!event.isPrimary||(event.pointerType==="mouse"&&event.button!==0))return;
+   drag={id:event.pointerId,type:event.pointerType,x:event.clientX,y:event.clientY,scrollLeft:track.scrollLeft,active:false};
+  });
+  track.addEventListener("pointermove",event=>{
+   if(drag?.id!==event.pointerId||drag.type==="touch")return;
+   const dx=event.clientX-drag.x;
+   const dy=event.clientY-drag.y;
+   if(!drag.active){
+    if(Math.abs(dx)<6||Math.abs(dx)<=Math.abs(dy))return;
+    drag.active=true;
+    track.dataset.dragging="true";
+    track.setPointerCapture?.(event.pointerId);
+   }
+   track.scrollLeft=drag.scrollLeft-dx;
+  });
+  function endDrag(event){
+   if(drag?.id!==event.pointerId)return;
+   const state=drag;
+   drag=null;
+   delete track.dataset.dragging;
+   if(state.type==="touch"&&event.type==="pointerup"){
+    const dx=event.clientX-state.x;
+    const dy=event.clientY-state.y;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2&&Math.abs(track.scrollLeft-state.scrollLeft)<4){
+     move(dx<0?1:-1);
+    }
+   }
+  }
+  track.addEventListener("pointerup",endDrag);
+  track.addEventListener("pointercancel",endDrag);
+ }
 }
 
 const viewer=document.querySelector("#viewer");
