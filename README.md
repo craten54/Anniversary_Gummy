@@ -1,47 +1,8 @@
-<<<<<<< HEAD
-# Anniversary_Gummy
-=======
-# Astro Starter Kit: Minimal
+# Kiyomi Gummy di Vercel
 
-```sh
-npm create astro@latest -- --template minimal
-```
+1. Di proyek Vercel, buat secret Production bernama `DASHBOARD_PASSWORD` dengan kata sandi acak unik 24–128 karakter.
+2. Hubungkan **Upstash Redis** dari Vercel Marketplace ke proyek. Integrasi bisa memakai pasangan `KV_REST_API_URL` dan `KV_REST_API_TOKEN`, atau `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN`. Gunakan token yang memiliki izin menulis.
+3. Deploy ulang Production. Buka `/admin` dan masuk sebagai `admin`.
+4. Edit konten, pilih **Lihat pratinjau** bila perlu, lalu klik **Terbitkan ke situs**. Pengunjung mendapat perubahan setelah memuat ulang halaman. Untuk media, masukkan URL publik atau path aset yang sudah diunggah ke `dist`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
->>>>>>> master
+Dashboard menolak akses jika kata sandi belum dikonfigurasi. Ketika Redis belum terhubung, album tetap menampilkan konten bawaan dan dashboard menyediakan simpan draf serta ekspor HTML. Perubahan online disimpan sebagai satu revisi atomik. Jika dua admin mengedit versi yang sama, perubahan pertama diterima dan perubahan kedua harus ditinjau ulang sebelum diterbitkan.

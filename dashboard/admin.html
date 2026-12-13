@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard Konten — Kiyomi Gummy</title>
+<link rel="stylesheet" href="./vendor/bootstrap-grid.min.css">
+<link rel="stylesheet" href="./admin.css">
+<script defer src="./content-model.js"></script>
+<script defer src="./admin.js"></script>
+</head>
+<body>
+<header class="admin-header">
+  <a href="./">Kiyomi Gummy</a>
+</header>
+<main class="container admin">
+  <div class="intro">
+    <h1>Dashboard konten</h1>
+    <p>Edit konten, lihat pratinjau draf, lalu terbitkan langsung ke situs.</p>
+  </div>
+  <form id="editor">
+    <div class="actions">
+      <button id="publish" type="button" disabled>Terbitkan ke situs</button>
+      <button id="save" type="button" disabled>Simpan draf</button>
+      <button id="preview" type="button" disabled>Lihat pratinjau</button>
+      <button id="download" type="button" disabled>Unduh index.html</button>
+      <button id="reset" type="button" disabled>Muat versi terbit</button>
+      <a href="https://github.com/iorisama/anniversary-gummy/upload/main/dist" target="_blank" rel="noopener">Buka GitHub untuk menerbitkan</a>
+    </div>
+    <p id="status" role="status">Memuat konten situs…</p>
+    <div class="row g-4">
+      <aside class="col-md-3">
+        <nav id="sections" aria-label="Bagian yang bisa diedit"></nav>
+      </aside>
+      <div class="col-md-9"><div id="fields"></div></div>
+    </div>
+  </form>
+  <p class="publish-help">Ekspor HTML tersedia untuk cadangan. Saat penyimpanan online belum aktif, file hasil ekspor dapat diunggah ke <code>dist</code> di GitHub. Untuk media, gunakan URL publik atau path aset yang sudah ada di folder <code>dist</code>.</p>
+  <section id="preview-section" hidden aria-labelledby="preview-title">
+    <h2 id="preview-title" tabindex="-1">Pratinjau draf</h2>
+    <iframe id="preview-frame" sandbox="allow-scripts" title="Pratinjau halaman Kiyomi Gummy"></iframe>
+  </section>
+</main>
+</body>
+</html>
