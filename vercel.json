@@ -3,17 +3,8 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "dist",
-  "functions": {
-    "api/dashboard.js": { "includeFiles": "dashboard/admin.*" }
-  },
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/admin.html", "destination": "/admin", "permanent": true }
-  ],
-  "rewrites": [
-    { "source": "/admin", "destination": "/api/dashboard?asset=html" },
-    { "source": "/admin.js", "destination": "/api/dashboard?asset=js" },
-    { "source": "/admin.css", "destination": "/api/dashboard?asset=css" }
+    { "source": "/index.html", "destination": "/", "permanent": true }
   ],
   "headers": [
     {

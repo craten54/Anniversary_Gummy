@@ -1,16 +1,5 @@
 "use strict";
-async function loadPublishedContent(){
- if(document.documentElement.hasAttribute("data-content-preview"))return;
- try{
-  const response=await fetch("./api/site-content",{signal:AbortSignal.timeout(3000)});
-  if(!response.ok)return;
-  const {content}=await response.json();
-  if(content)window.GummyContent.applyContent(document,window.GummyContent.validateContent(content));
- }catch{}
-}
-
-async function startAlbum(){
- await loadPublishedContent();
+function startAlbum(){
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 for(const carousel of document.querySelectorAll("[data-carousel]")){
  const track=carousel.querySelector(".carousel-track");

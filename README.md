@@ -1,8 +1,34 @@
-# Kiyomi Gummy di Vercel
+# Kiyomi Gummy - 2nd Anniversary
 
-1. Di proyek Vercel, buat secret Production bernama `DASHBOARD_PASSWORD` dengan kata sandi acak unik 24–128 karakter.
-2. Hubungkan **Upstash Redis** dari Vercel Marketplace ke proyek. Integrasi bisa memakai pasangan `KV_REST_API_URL` dan `KV_REST_API_TOKEN`, atau `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN`. Gunakan token yang memiliki izin menulis.
-3. Deploy ulang Production. Buka `/admin` dan masuk sebagai `admin`.
-4. Edit konten, pilih **Lihat pratinjau** bila perlu, lalu klik **Terbitkan ke situs**. Pengunjung mendapat perubahan setelah memuat ulang halaman. Untuk media, masukkan URL publik atau path aset yang sudah diunggah ke `dist`.
+Website statis perayaan 2nd Anniversary Kiyomi Gummy bersama Gummies.
 
-Dashboard menolak akses jika kata sandi belum dikonfigurasi. Ketika Redis belum terhubung, album tetap menampilkan konten bawaan dan dashboard menyediakan simpan draf serta ekspor HTML. Perubahan online disimpan sebagai satu revisi atomik. Jika dua admin mengedit versi yang sama, perubahan pertama diterima dan perubahan kedua harus ditinjau ulang sebelum diterbitkan.
+## Struktur Proyek
+
+```text
+.
+├── dist/           # Aset website statis (HTML, CSS, JS, gambar, audio)
+└── vercel.json     # Konfigurasi deployment statis & header keamanan Vercel
+```
+
+## Deploy ke Vercel
+
+Proyek ini adalah situs statis murni tanpa proses build maupun database/environment variable tambahan.
+
+### Melalui Vercel Dashboard (Git)
+
+1. Push repositori ini ke GitHub/GitLab/Bitbucket.
+2. Buka [Vercel](https://vercel.com), pilih **Add New... → Project**, lalu impor repositori ini.
+3. Konfigurasi di `vercel.json` akan otomatis terdeteksi (`outputDirectory: dist`, tanpa build command).
+4. Klik **Deploy**.
+
+### Melalui Vercel CLI
+
+1. Pasang Vercel CLI jika belum ada:
+   ```bash
+   npm i -g vercel
+   ```
+2. Login dan deploy ke production:
+   ```bash
+   vercel login
+   vercel --prod
+   ```
