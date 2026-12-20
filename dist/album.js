@@ -1,4 +1,7 @@
 "use strict";
+function trackEvent(name,params={}){
+ if(typeof window.gtag==="function")window.gtag("event",name,params);
+}
 function startAlbum(){
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 for(const carousel of document.querySelectorAll("[data-carousel]")){
@@ -65,13 +68,15 @@ const viewer=document.querySelector("#viewer");
 const large=document.querySelector("#large");
 const caption=document.querySelector("#caption");
 document.addEventListener("click",event=>{
- const photo=event.target.closest(".carousel-track [data-image]");
+ const photo=event.target.closest(".carousel-track [data-image], .bio-gallery [data-image]");
  if(!photo)return;
  const text=photo.querySelector("img").alt;
  large.closest(".viewer-image").classList.toggle("is-storyboard",photo.hasAttribute("data-storyboard"));
  large.src=photo.dataset.image;
  large.alt=text;
  caption.textContent=text;
+ const section=photo.closest("section")?.id||"gallery";
+ trackEvent("view_photo",{gallery_section:section,photo_title:text});
  viewer.showModal();
 });
 
@@ -117,9 +122,38 @@ async function turnLetter(direction){
  await incoming.animate([{transform:backTransform,opacity:.7},{transform:"none",opacity:1}],{duration:285,easing:"ease-out"}).finished;
  moving=false;
 }
-openLetters.onclick=()=>turnLetter(1);
-document.querySelector("#letter-prev").onclick=()=>turnLetter(-1);
-document.querySelector("#letter-next").onclick=()=>turnLetter(1);
+const coverSheet=sheets[0];
+async function openEnvelope(){
+ if(moving||active!==0)return;
+ trackEvent("open_letter_stack");
+ if(!motion.matches&&coverSheet){
+  moving=true;
+  coverSheet.classList.add("is-opening");
+  await new Promise(resolve=>setTimeout(resolve,430));
+  moving=false;
+  await turnLetter(1);
+  coverSheet.classList.remove("is-opening");
+  return;
+ }
+ turnLetter(1);
+}
+openLetters.onclick=event=>{
+ event.stopPropagation();
+ openEnvelope();
+};
+coverSheet?.addEventListener("click",()=>{
+ if(active===0)openEnvelope();
+});
+document.querySelector("#letter-prev").onclick=()=>{
+ const nextIndex=(active-1+sheets.length)%sheets.length;
+ trackEvent("view_letter",{direction:"prev",letter_index:nextIndex,letter_title:sheets[nextIndex]?.querySelector("h3")?.textContent||""});
+ turnLetter(-1);
+};
+document.querySelector("#letter-next").onclick=()=>{
+ const nextIndex=(active+1)%sheets.length;
+ trackEvent("view_letter",{direction:"next",letter_index:nextIndex,letter_title:sheets[nextIndex]?.querySelector("h3")?.textContent||""});
+ turnLetter(1);
+};
 stack.addEventListener("keydown",event=>{
  if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;
  event.preventDefault();
@@ -139,74 +173,34 @@ stack.addEventListener("pointerup",event=>{
 });
 const profiles=JSON.parse(document.querySelector("#profiles-data").textContent);
 const profileList=document.querySelector("#profiles");
-const voicePlayer=document.querySelector("#voice-player");
-const voiceStatus=document.querySelector("#voice-status");
-let activeVoice=null;
-
-function stopVoice(message=""){
- if(!activeVoice)return;
- activeVoice.button.setAttribute("aria-pressed","false");
- activeVoice=null;
- voicePlayer.pause();
- voicePlayer.removeAttribute("src");
- voicePlayer.load();
- voiceStatus.textContent=message;
-}
 
 function makeAvatar(profile){
  const avatar=document.createElement("span");
  avatar.className="profile-avatar";
  avatar.setAttribute("aria-hidden","true");
  const initials=profile.name.trim().split(/\s+/u).slice(0,2).map(word=>Array.from(word)[0]).join("").toUpperCase();
- avatar.textContent=initials;
  if(profile.photo){
   const image=document.createElement("img");
   image.alt="";
   image.loading="lazy";
   image.src=profile.photo;
-  image.addEventListener("load",()=>avatar.replaceChildren(image),{once:true});
+  image.addEventListener("error",()=>{avatar.textContent=initials},{once:true});
+  avatar.append(image);
+ }else{
+  avatar.textContent=initials;
  }
  return avatar;
 }
 
 for(const profile of profiles){
- const button=document.createElement("button");
- button.type="button";
- button.className="profile";
- button.setAttribute("aria-label",profile.name);
- if(profile.voice){
-  button.setAttribute("aria-pressed","false");
- }
- button.append(makeAvatar(profile));
- button.addEventListener("click",async()=>{
-  if(!profile.voice){
-   stopVoice();
-   voiceStatus.textContent="Voice note belum tersedia.";
-   return;
-  }
-  if(activeVoice?.button===button){
-   stopVoice("Voice note dihentikan.");
-   return;
-  }
-  stopVoice();
-  const request={button};
-  activeVoice=request;
-  button.setAttribute("aria-pressed","true");
-  voiceStatus.textContent="Memuat voice note…";
-  voicePlayer.src=profile.voice;
-  try{
-   await voicePlayer.play();
-   if(activeVoice===request)voiceStatus.textContent=profile.sample?"Memutar contoh voice note (suara sintetis).":"Memutar voice note.";
-  }catch{
-   if(activeVoice===request)stopVoice("Voice note belum dapat diputar.");
-  }
- });
- profileList.append(button);
+ const item=document.createElement("figure");
+ item.className="profile";
+ const name=document.createElement("figcaption");
+ name.className="profile-name";
+ name.textContent=profile.name;
+ item.append(makeAvatar(profile),name);
+ profileList.append(item);
 }
-voicePlayer.addEventListener("ended",()=>stopVoice("Voice note selesai."));
-voicePlayer.addEventListener("error",()=>{
- if(voicePlayer.error)stopVoice("Voice note belum dapat dimuat.");
-});
 
 const coverDialog=document.querySelector("#cover-video");
 const coverTitle=document.querySelector("#cover-title");
@@ -218,7 +212,7 @@ for(const button of document.querySelectorAll("[data-video]")){
   const title=button.querySelector("span").textContent;
   coverTitle.textContent=title;
   coverYouTube.href="https://www.youtube.com/watch?v="+id;
-  stopVoice();
+  trackEvent("play_cover_video",{video_id:id,video_title:title});
   coverDialog.showModal();
   const frame=document.createElement("iframe");
   frame.title=title;
@@ -232,6 +226,18 @@ for(const button of document.querySelectorAll("[data-video]")){
 coverDialog.addEventListener("close",()=>{
  if(!coverDialog.open)coverPlayer.replaceChildren();
 });
+
+const videotronVideo=document.querySelector("#videotron-video");
+const videotronMute=document.querySelector("#videotron-mute");
+if(videotronVideo&&videotronMute){
+ videotronMute.addEventListener("click",()=>{
+  videotronVideo.muted=!videotronVideo.muted;
+  const unmuted=!videotronVideo.muted;
+  videotronMute.textContent=unmuted?"Mute":"Unmute";
+  videotronMute.setAttribute("aria-pressed",String(unmuted));
+  videotronMute.setAttribute("aria-label",unmuted?"Bisukan suara videotron":"Aktifkan suara videotron");
+ });
+}
 
 document.querySelector(".skip-link").addEventListener("click",()=>{
  document.querySelector("#konten").focus({preventScroll:true});
@@ -253,6 +259,7 @@ document.addEventListener("click",event=>{
 for(const link of siteMenu.querySelectorAll("a")){
  link.addEventListener("click",()=>{
   siteMenu.open=false;
+  trackEvent("click_nav",{target_section:link.hash||link.getAttribute("href")});
   const target=document.querySelector(link.hash);
   if(target){
    target.tabIndex=-1;
