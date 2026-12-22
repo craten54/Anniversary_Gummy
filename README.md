@@ -1,34 +1,47 @@
-# Kiyomi Gummy - 2nd Anniversary
+<<<<<<< HEAD
+# Anniversary_Gummy
+=======
+# Astro Starter Kit: Minimal
 
-Website statis perayaan 2nd Anniversary Kiyomi Gummy bersama Gummies.
-
-## Struktur Proyek
-
-```text
-.
-├── dist/           # Aset website statis (HTML, CSS, JS, gambar, audio)
-└── vercel.json     # Konfigurasi deployment statis & header keamanan Vercel
+```sh
+npm create astro@latest -- --template minimal
 ```
 
-## Deploy ke Vercel
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-Proyek ini adalah situs statis murni tanpa proses build maupun database/environment variable tambahan.
+## 🚀 Project Structure
 
-### Melalui Vercel Dashboard (Git)
+Inside of your Astro project, you'll see the following folders and files:
 
-1. Push repositori ini ke GitHub/GitLab/Bitbucket.
-2. Buka [Vercel](https://vercel.com), pilih **Add New... → Project**, lalu impor repositori ini.
-3. Konfigurasi di `vercel.json` akan otomatis terdeteksi (`outputDirectory: dist`, tanpa build command).
-4. Klik **Deploy**.
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
 
-### Melalui Vercel CLI
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
 
-1. Pasang Vercel CLI jika belum ada:
-   ```bash
-   npm i -g vercel
-   ```
-2. Login dan deploy ke production:
-   ```bash
-   vercel login
-   vercel --prod
-   ```
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+
+Any static assets, like images, can be placed in the `public/` directory.
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## 👀 Want to learn more?
+
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+>>>>>>> master
