@@ -1,6 +1,4 @@
-# build output
-dist/
-# generated types
+# generated types & local cache
 .astro/
 
 # dependencies
@@ -11,7 +9,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-
 
 # environment variables
 .env
