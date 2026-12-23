@@ -192,9 +192,24 @@ function makeAvatar(profile){
  return avatar;
 }
 
+const loveContributors=new Set(["Aditya","Asep","Iori","Rina","Sora","Sore","Stan","Teatanic"]);
+
 for(const profile of profiles){
  const item=document.createElement("figure");
  item.className="profile";
+ if(loveContributors.has(profile.name)){
+  item.classList.add("profile--love");
+  const hearts=document.createElement("span");
+  hearts.className="profile-hearts";
+  hearts.setAttribute("aria-hidden","true");
+  for(const emote of ["💕","💖","💗","💘"]){
+   const heart=document.createElement("span");
+   heart.className="profile-heart";
+   heart.textContent=emote;
+   hearts.append(heart);
+  }
+  item.append(hearts);
+ }
  const name=document.createElement("figcaption");
  name.className="profile-name";
  name.textContent=profile.name;
